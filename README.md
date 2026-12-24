@@ -1,75 +1,73 @@
-# Galerie photographique — Cloudinary
+# Galerie Cloudinary — IR Gloria Mukweso
 
 ## Présentation du projet
 
-Je suis **IR Gloria Mukweso**. J’ai réalisé ce projet pour apprendre à utiliser **Cloudinary** afin d’héberger, gérer et afficher des images sur une page web.
+**Galerie Cloudinary — IR Gloria Mukweso** est un petit site web qui présente quatre photographies hébergées sur Cloudinary.
 
-J’ai créé une galerie professionnelle, responsive et facile à utiliser. Les photographies sont stockées sur Cloudinary, mais elles sont présentées ici dans une interface moderne accessible sur ordinateur, tablette et téléphone.
+J’ai réalisé ce projet dans le cadre du devoir **« Utiliser Cloudinary pour héberger des images »** du cours **Cloud Computing**. Mon objectif est de comprendre l’utilisation d’un service cloud et de l’intégrer dans une application web simple.
+
+Les images ne sont pas enregistrées dans le dossier du projet : elles sont chargées directement à partir de leurs liens publics Cloudinary.
 
 ![Aperçu du projet](./assets/capture.png)
 
 ## Objectif du devoir
 
-Dans ce devoir, j’ai voulu démontrer que je sais :
+Ce projet montre comment :
 
-1. téléverser des images sur Cloudinary ;
-2. obtenir les liens publics des images ;
-3. intégrer ces liens dans une page HTML ;
-4. présenter les images dans une galerie responsive ;
-5. ajouter des boutons pour télécharger, partager ou copier les liens ;
-6. expliquer clairement mon travail dans un fichier `README.md`.
-
-## Fonctionnalités que j’ai développées
-
-J’ai développé une page contenant les fonctionnalités suivantes :
-
-- une galerie de quatre photographies ;
-- une présentation professionnelle de mon univers photographique ;
-- des images cliquables ;
-- un visualiseur plein écran ;
-- des boutons pour passer à l’image précédente ou suivante ;
-- un bouton pour télécharger une photographie ;
-- un bouton pour partager une photographie ;
-- un bouton pour copier le lien original Cloudinary ;
-- une mise en page adaptée aux appareils mobiles ;
-- des légendes explicatives pour chaque image.
+- créer un compte Cloudinary ;
+- téléverser des images dans une bibliothèque Cloudinary ;
+- récupérer les liens publics des images ;
+- afficher ces liens dans une page web ;
+- ajouter un titre et une description à chaque image ;
+- adapter une page aux écrans d’ordinateur et de téléphone ;
+- publier le code source sur GitHub ;
+- déployer gratuitement le site sur Internet.
 
 ## Technologies utilisées
 
-J’ai utilisé :
+- **HTML5** : structure de la page.
+- **CSS3** : mise en page, styles et adaptation aux écrans mobiles.
+- **JavaScript** : visualiseur plein écran, navigation et actions sur les images.
+- **Cloudinary** : stockage et distribution des photographies.
+- **Git et GitHub** : gestion du code source et publication du dépôt.
+- **GitHub Pages** : publication gratuite du site.
 
-- **HTML5** pour la structure de la page ;
-- **CSS3** pour la mise en page et le responsive design ;
-- **JavaScript** pour le visualiseur, la copie des liens et le partage ;
-- **Cloudinary** pour l’hébergement et la distribution des images.
+## Utilisation de Cloudinary
 
-## Images hébergées sur Cloudinary
+J’ai téléversé quatre photographies dans ma bibliothèque Cloudinary. Pour chacune d’elles, j’ai obtenu une URL publique contenant le nom du cloud `ld9qxavc`, le dossier `image/upload` et le nom du fichier.
 
-J’ai utilisé les quatre liens publics suivants :
+Dans mon fichier `index.html`, j’utilise ces URLs dans les attributs `src` des balises `<img>`. Les images sont donc chargées depuis Cloudinary, et non depuis le dossier `assets` du projet.
 
-| Photographie | Image | Lien Cloudinary original |
-|---|---|---|
-| Gloria 3 | ![Gloria 3](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143526/Gloria3.jpg) | [Ouvrir le lien](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143526/Gloria3.jpg) |
-| Gloria 4 | ![Gloria 4](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/Gloria4.jpg) | [Ouvrir le lien](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloria4.jpg) |
-| Gloriq | ![Gloriq](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/Gloriq.jpg) | [Ouvrir le lien](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloriq.jpg) |
-| Goria 2 | ![Goria 2](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/goria2.jpg) | [Ouvrir le lien](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/goria2.jpg) |
-
-## Utilisation des liens
-
-Dans ma page HTML, j’ai placé les liens Cloudinary dans les attributs `src` des balises `<img>`. J’ai aussi utilisé les liens originaux pour permettre aux visiteurs d’ouvrir une image en grand format.
-
-Voici un exemple :
+Exemple :
 
 ```html
 <img
   src="https://res.cloudinary.com/ld9qxavc/image/upload/v1798143526/Gloria3.jpg"
-  alt="IR Gloria Mukweso — Gloria 3"
+  alt="Gloria 3"
 >
 ```
 
-## Organisation du projet
+## Images du projet
 
-J’ai organisé mon projet de la manière suivante :
+| Image | Titre | Description | Lien Cloudinary |
+|---|---|---|---|
+| ![Gloria 3](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143526/Gloria3.jpg) | Gloria 3 | Portrait présentant une expression assurée et élégante. | [Ouvrir](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143526/Gloria3.jpg) |
+| ![Gloria 4](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/Gloria4.jpg) | Gloria 4 | Photographie mettant en valeur le mouvement et l’énergie naturelle. | [Ouvrir](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloria4.jpg) |
+| ![Gloriq](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/Gloriq.jpg) | Gloriq | Portrait illustrant la concentration et la créativité au quotidien. | [Ouvrir](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloriq.jpg) |
+| ![Goria 2](https://res.cloudinary.com/ld9qxavc/image/upload/w_300/v1798143525/goria2.jpg) | Goria 2 | Portrait moderne mettant en valeur le sourire et l’élégance. | [Ouvrir](https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/goria2.jpg) |
+
+## Fonctionnalités du site
+
+Le site contient :
+
+- une galerie responsive avec quatre photographies ;
+- un titre pour chaque photographie ;
+- une courte description pour chaque photographie ;
+- une présentation sur ordinateur et téléphone ;
+- un visualiseur permettant d’afficher une image en grand format ;
+- des boutons pour ouvrir, télécharger, partager ou copier le lien d’une image.
+
+## Structure du projet
 
 ```text
 GLO CLOUDINARY/
@@ -79,24 +77,50 @@ GLO CLOUDINARY/
     └── capture.png
 ```
 
-- `index.html` contient toute la galerie, les styles CSS et les fonctions JavaScript.
-- `README.md` explique le devoir et présente les ressources utilisées.
-- `assets/capture.png` contient la capture d’écran du projet Cloudinary.
+- `index.html` contient la structure, les styles et les interactions du site.
+- `README.md` documente le projet, les ressources Cloudinary et son utilisation.
+- `assets/capture.png` contient une capture d’écran utilisée dans la documentation.
 
-## Résultat obtenu
+## Exécuter le projet localement
 
-J’ai obtenu une galerie moderne qui présente mes quatre photographies, explique l’objectif du travail et permet une interaction directe avec chaque image.
+### Avec Python
 
-Le visiteur peut donc :
+Dans le dossier du projet, utilisez un terminal et exécutez :
 
-- consulter les photographies ;
-- cliquer sur une image pour l’afficher en grand ;
-- télécharger une photographie ;
-- partager une photographie ;
-- copier son lien Cloudinary original.
+```bash
+python -m http.server 5500
+```
+
+Puis ouvrez :
+
+```text
+http://localhost:5500
+```
+
+### Avec VS Code
+
+Vous pouvez également ouvrir `index.html` directement dans un navigateur ou utiliser l’extension **Live Server**.
+
+## Sécurité
+
+Aucun **API Secret Cloudinary** n’est placé dans le code du projet. Le site utilise uniquement les URL publiques des images.
+
+Les photographies présentées sont utilisées dans le cadre de ce projet académique. Les liens Cloudinary sont publics afin que les visiteurs puissent afficher les images dans leur navigateur.
+
+## Dépôt GitHub
+
+Code source :
+
+https://github.com/gloriamukweso/cloudinary
+
+## Site publié
+
+Lien GitHub Pages :
+
+https://gloriamukweso.github.io/cloudinary/
+
+> Si le lien ne s’affiche pas immédiatement après la modification des paramètres, attendez quelques minutes puis actualisez la page.
 
 ## Auteur
 
 **IR Gloria Mukweso**
-
-Projet réalisé avec Cloudinary pour démontrer l’hébergement, l’intégration et l’affichage d’images sur une page web.

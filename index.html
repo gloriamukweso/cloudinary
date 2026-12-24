@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie photographique de IR GLORIA MUKWESO, hébergée sur Cloudinary.">
+  <title>IR GLORIA MUKWESO — Galerie Photo</title>
+  <style>
+    :root {
+      --blue: #3152d5;
+      --navy: #111827;
+      --muted: #687184;
+      --line: #e7eaf2;
+      --white: #fff;
+      --background: #f6f7fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--navy);
+      background: var(--background);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+    }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .hero {
+      min-height: 260px;
+      display: grid;
+      place-content: center;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(17, 33, 94, .94), rgba(49, 82, 213, .88)),
+        url("https://res.cloudinary.com/ld9qxavc/image/upload/w_1600/v1798143526/Gloria3.jpg") center 32%/cover;
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 7vw, 64px);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hero p { margin: 16px 0 0; font-size: clamp(14px, 2vw, 18px); opacity: .9; }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 38px auto 72px;
+    }
+
+    .gallery-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-heading h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); }
+    .gallery-heading span { color: var(--muted); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-flow: dense;
+      gap: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      grid-column: span 6;
+      min-height: 320px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      background: #dde2ef;
+      box-shadow: 0 8px 25px rgba(21, 30, 64, .08);
+      cursor: zoom-in;
+    }
+
+    .photo-card:nth-child(1), .photo-card:nth-child(4) { grid-column: span 7; }
+    .photo-card:nth-child(2), .photo-card:nth-child(3) { grid-column: span 5; }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      transition: transform .45s ease, filter .25s ease;
+    }
+
+    .photo-card:hover img { transform: scale(1.035); filter: brightness(.82); }
+
+    .photo-name {
+      position: absolute;
+      right: 18px;
+      left: 18px;
+      bottom: 16px;
+      z-index: 2;
+      color: var(--white);
+      text-align: left;
+      text-shadow: 0 2px 10px rgba(0,0,0,.65);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: .25s ease;
+    }
+
+    .photo-name strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: Georgia, serif;
+      font-size: clamp(18px, 3vw, 26px);
+    }
+
+    .photo-name small {
+      display: block;
+      max-width: 520px;
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: .92;
+    }
+
+    .photo-card:hover .photo-name,
+    .photo-card:focus-visible .photo-name { opacity: 1; transform: translateY(0); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(7, 11, 24, .92);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.open { display: flex; }
+
+    .viewer {
+      width: min(1050px, 100%);
+      max-height: calc(100vh - 44px);
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    }
+
+    .image-stage {
+      position: relative;
+      min-height: 360px;
+      max-height: calc(100vh - 180px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #0e1320;
+    }
+
+    #modalImage { max-width: 100%; max-height: calc(100vh - 180px); width: auto; height: auto; object-fit: contain; }
+
+    .close {
+      position: absolute;
+      z-index: 3;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: rgba(10, 14, 26, .72);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .nav-button {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: rgba(10, 14, 26, .72);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .prev { left: 14px; }
+    .next { right: 14px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+    }
+
+    .actions h3 { margin: 0 0 3px; font-size: 17px; }
+    .actions p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .action-buttons { display: flex; gap: 8px; }
+
+    .action-button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 0 13px;
+      color: var(--navy);
+      background: white;
+      font: 700 13px inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .action-button.primary { border-color: var(--blue); color: white; background: var(--blue); }
+
+    .toast {
+      position: fixed;
+      z-index: 200;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      border-radius: 999px;
+      padding: 12px 18px;
+      color: white;
+      background: #111827;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      background: white;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .introduction {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 48px;
+      align-items: start;
+      margin: 8px 0 52px;
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .introduction h2 {
+      max-width: 520px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08;
+    }
+
+    .introduction-text { color: #50596b; }
+    .introduction-text p { margin: 0 0 14px; line-height: 1.75; }
+    .introduction-text p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 220px; }
+      main { width: min(100% - 24px, 1180px); margin-top: 24px; }
+      .gallery-heading { align-items: start; }
+      .gallery { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .photo-card, .photo-card:nth-child(n) { grid-column: 1; min-height: 250px; }
+      .modal { padding: 0; }
+      .viewer { width: 100%; max-height: 100vh; height: 100vh; border-radius: 0; }
+      .image-stage { min-height: 0; max-height: none; height: calc(100vh - 128px); }
+      #modalImage { max-height: calc(100vh - 128px); }
+      .actions { grid-template-columns: 1fr; }
+      .action-buttons { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .action-button { padding: 0 8px; }
+      .nav-button { width: 42px; height: 42px; }
+      .introduction { grid-template-columns: 1fr; gap: 22px; margin-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Portfolio photographique</div>
+    <h1>IR GLORIA MUKWESO</h1>
+    <p>Collection privée · 4 photographies</p>
+  </header>
+
+  <main>
+    <section class="introduction" aria-label="Présentation de la collection">
+      <div>
+        <p class="section-kicker">À propos de la collection</p>
+        <h2>Une vision, quatre moments, une identité</h2>
+      </div>
+      <div class="introduction-text">
+        <p>Cette galerie présente une sélection de portraits autour de <strong>IR Gloria Mukweso</strong>. Chaque photographie raconte une expression particulière : le regard, le mouvement, la créativité et la présence.</p>
+        <p>Conçue comme un petit portfolio professionnel, cette collection permet d’explorer les images en grand format, de les télécharger, de les partager avec vos proches ou de copier directement leur lien Cloudinary original.</p>
+      </div>
+    </section>
+
+    <div class="gallery-heading">
+      <div>
+        <p class="section-kicker">Portfolio · 2026</p>
+        <h2>Galerie photographique</h2>
+      </div>
+      <span>4 œuvres sélectionnées</span>
+    </div>
+
+    <section class="gallery" aria-label="Galerie photo de IR Gloria Mukweso">
+      <button class="photo-card" type="button" data-index="0" aria-label="Voir Gloria 3">
+        <img src="https://res.cloudinary.com/ld9qxavc/image/upload/w_900/v1798143526/Gloria3.jpg" alt="IR Gloria Mukweso — photo Gloria 3">
+        <span class="photo-name"><strong>Le regard assuré</strong><small>Gloria 3 — Portrait de confiance, caractérisé par une élégance naturelle et une présence chaleureuse.</small></span>
+      </button>
+
+      <button class="photo-card" type="button" data-index="1" aria-label="Voir Gloria 4">
+        <img src="https://res.cloudinary.com/ld9qxavc/image/upload/w_900/v1798143525/Gloria4.jpg" alt="IR Gloria Mukweso — photo Gloria 4">
+        <span class="photo-name"><strong>Mouvement & liberté</strong><small>Gloria 4 — Une scène spontanée qui transmet l’énergie, la liberté et l’élégance du quotidien.</small></span>
+      </button>
+
+      <button class="photo-card" type="button" data-index="2" aria-label="Voir Gloriq">
+        <img src="https://res.cloudinary.com/ld9qxavc/image/upload/w_900/v1798143525/Gloriq.jpg" alt="IR Gloria Mukweso — photo Gloriq">
+        <span class="photo-name">Gloriq</span>
+      </button>
+
+      <button class="photo-card" type="button" data-index="3" aria-label="Voir Goria 2">
+        <img src="https://res.cloudinary.com/ld9qxavc/image/upload/w_900/v1798143525/goria2.jpg" alt="IR Gloria Mukweso — photo Goria 2">
+        <span class="photo-name">Goria 2</span>
+      </button>
+    </section>
+
+    <section class="introduction" aria-label="Contexte professionnel">
+      <div>
+        <p class="section-kicker">Contexte professionnel</p>
+        <h2>IR GLORIA MUKWESO</h2>
+      </div>
+      <div class="introduction-text">
+        <p>Photographe professionnel basé à Butembo, en République Démocratique du Congo, je suis spécialisé dans la capture de portraits et d'événements. Mon travail met en avant la beauté, la culture et les histoires de mes sujets à travers une approche artistique et authentique.</p>
+        <p>Cette galerie est une vitrine de ma passion et de mon engagement envers l'art de la photographie. Chaque image est soigneusement sélectionnée pour représenter mon style et ma vision.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 IR GLORIA MUKWESO · Galerie Cloudinary</footer>
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Visualiseur photo">
+    <div class="viewer">
+      <div class="image-stage">
+        <button class="close" id="closeModal" type="button" aria-label="Fermer">×</button>
+        <button class="nav-button prev" id="prevImage" type="button" aria-label="Image précédente">‹</button>
+        <img id="modalImage" src="" alt="">
+        <button class="nav-button next" id="nextImage" type="button" aria-label="Image suivante">›</button>
+      </div>
+
+      <div class="actions">
+        <div>
+          <h3 id="modalTitle">Photo</h3>
+          <p id="modalCount">1 sur 4</p>
+        </div>
+        <div class="action-buttons">
+          <button class="action-button" id="copyLink" type="button">Copier le lien</button>
+          <button class="action-button" id="sharePhoto" type="button">Partager</button>
+          <a class="action-button primary" id="downloadPhoto" href="#" download>Télécharger</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status">Lien copié</div>
+
+  <script>
+    const photos = [
+      {
+        title: "Gloria 3",
+        original: "https://res.cloudinary.com/ld9qxavc/image/upload/v1798143526/Gloria3.jpg",
+        download: "https://res.cloudinary.com/ld9qxavc/image/upload/fl_attachment:Gloria3/v1798143526/Gloria3.jpg"
+      },
+      {
+        title: "Gloria 4",
+        original: "https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloria4.jpg",
+        download: "https://res.cloudinary.com/ld9qxavc/image/upload/fl_attachment:Gloria4/v1798143525/Gloria4.jpg"
+      },
+      {
+        title: "Gloriq",
+        original: "https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/Gloriq.jpg",
+        download: "https://res.cloudinary.com/ld9qxavc/image/upload/fl_attachment:Gloriq/v1798143525/Gloriq.jpg"
+      },
+      {
+        title: "Goria 2",
+        original: "https://res.cloudinary.com/ld9qxavc/image/upload/v1798143525/goria2.jpg",
+        download: "https://res.cloudinary.com/ld9qxavc/image/upload/fl_attachment:goria2/v1798143525/goria2.jpg"
+      }
+    ];
+
+    const modal = document.getElementById("photoModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCount = document.getElementById("modalCount");
+    const downloadPhoto = document.getElementById("downloadPhoto");
+    const toast = document.getElementById("toast");
+    let currentIndex = 0;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function openPhoto(index) {
+      currentIndex = (index + photos.length) % photos.length;
+      const photo = photos[currentIndex];
+      modalImage.src = photo.original;
+      modalImage.alt = `IR Gloria Mukweso — ${photo.title}`;
+      modalTitle.textContent = photo.title;
+      modalCount.textContent = `${currentIndex + 1} sur ${photos.length}`;
+      downloadPhoto.href = photo.download;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModal").focus();
+    }
+
+    function closePhoto() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalImage.src = "";
+      document.querySelector(`[data-index="${currentIndex}"]`)?.focus();
+    }
+
+    document.querySelectorAll(".photo-card").forEach(card => {
+      card.addEventListener("click", () => openPhoto(Number(card.dataset.index)));
+    });
+
+    document.getElementById("closeModal").addEventListener("click", closePhoto);
+    document.getElementById("prevImage").addEventListener("click", () => openPhoto(currentIndex - 1));
+    document.getElementById("nextImage").addEventListener("click", () => openPhoto(currentIndex + 1));
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closePhoto();
+    });
+
+    document.getElementById("copyLink").addEventListener("click", async () => {
+      const originalLink = photos[currentIndex].original;
+      try {
+        await navigator.clipboard.writeText(originalLink);
+      } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = originalLink;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      showToast("Lien original copié");
+    });
+
+    document.getElementById("sharePhoto").addEventListener("click", async () => {
+      const photo = photos[currentIndex];
+      const shareData = { title: `IR GLORIA MUKWESO — ${photo.title}`, text: `Découvrez ${photo.title}`, url: photo.original };
+
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (error) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(photo.original);
+          showToast("Lien prêt à partager — copié");
+        } catch (error) {
+          showToast("Partage non disponible sur ce navigateur");
+        }
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (!modal.classList.contains("open")) return;
+      if (event.key === "Escape") closePhoto();
+      if (event.key === "ArrowLeft") openPhoto(currentIndex - 1);
+      if (event.key === "ArrowRight") openPhoto(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
